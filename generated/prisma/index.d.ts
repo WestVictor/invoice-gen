@@ -3484,6 +3484,7 @@ export namespace Prisma {
     templateColour: string | null
     userEmail: string | null
     notes: string | null
+    hasPaid: boolean | null
   }
 
   export type InvoiceMaxAggregateOutputType = {
@@ -3513,6 +3514,7 @@ export namespace Prisma {
     templateColour: string | null
     userEmail: string | null
     notes: string | null
+    hasPaid: boolean | null
   }
 
   export type InvoiceCountAggregateOutputType = {
@@ -3546,6 +3548,7 @@ export namespace Prisma {
     userEmail: number
     selectedCurrency: number
     notes: number
+    hasPaid: number
     _all: number
   }
 
@@ -3591,6 +3594,7 @@ export namespace Prisma {
     templateColour?: true
     userEmail?: true
     notes?: true
+    hasPaid?: true
   }
 
   export type InvoiceMaxAggregateInputType = {
@@ -3620,6 +3624,7 @@ export namespace Prisma {
     templateColour?: true
     userEmail?: true
     notes?: true
+    hasPaid?: true
   }
 
   export type InvoiceCountAggregateInputType = {
@@ -3653,6 +3658,7 @@ export namespace Prisma {
     userEmail?: true
     selectedCurrency?: true
     notes?: true
+    hasPaid?: true
     _all?: true
   }
 
@@ -3773,6 +3779,7 @@ export namespace Prisma {
     userEmail: string
     selectedCurrency: JsonValue
     notes: string
+    hasPaid: boolean
     _count: InvoiceCountAggregateOutputType | null
     _avg: InvoiceAvgAggregateOutputType | null
     _sum: InvoiceSumAggregateOutputType | null
@@ -3825,6 +3832,7 @@ export namespace Prisma {
     userEmail?: boolean
     selectedCurrency?: boolean
     notes?: boolean
+    hasPaid?: boolean
   }, ExtArgs["result"]["invoice"]>
 
   export type InvoiceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3858,6 +3866,7 @@ export namespace Prisma {
     userEmail?: boolean
     selectedCurrency?: boolean
     notes?: boolean
+    hasPaid?: boolean
   }, ExtArgs["result"]["invoice"]>
 
   export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3891,6 +3900,7 @@ export namespace Prisma {
     userEmail?: boolean
     selectedCurrency?: boolean
     notes?: boolean
+    hasPaid?: boolean
   }, ExtArgs["result"]["invoice"]>
 
   export type InvoiceSelectScalar = {
@@ -3924,9 +3934,10 @@ export namespace Prisma {
     userEmail?: boolean
     selectedCurrency?: boolean
     notes?: boolean
+    hasPaid?: boolean
   }
 
-  export type InvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "invoiceId" | "invoiceTitle" | "fromName" | "fromEmail" | "fromAddress" | "fromPhone" | "fromBusiness" | "billToName" | "billToEmail" | "billToAddress" | "billToPhone" | "billToMobile" | "billToFax" | "invoiceNumber" | "date" | "terms" | "lineItems" | "taxData" | "subtotal" | "tax" | "total" | "balance" | "signatureUrl" | "discountData" | "templateColour" | "userEmail" | "selectedCurrency" | "notes", ExtArgs["result"]["invoice"]>
+  export type InvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "invoiceId" | "invoiceTitle" | "fromName" | "fromEmail" | "fromAddress" | "fromPhone" | "fromBusiness" | "billToName" | "billToEmail" | "billToAddress" | "billToPhone" | "billToMobile" | "billToFax" | "invoiceNumber" | "date" | "terms" | "lineItems" | "taxData" | "subtotal" | "tax" | "total" | "balance" | "signatureUrl" | "discountData" | "templateColour" | "userEmail" | "selectedCurrency" | "notes" | "hasPaid", ExtArgs["result"]["invoice"]>
 
   export type $InvoicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Invoice"
@@ -3962,6 +3973,7 @@ export namespace Prisma {
       userEmail: string
       selectedCurrency: Prisma.JsonValue
       notes: string
+      hasPaid: boolean
     }, ExtArgs["result"]["invoice"]>
     composites: {}
   }
@@ -4415,6 +4427,7 @@ export namespace Prisma {
     readonly userEmail: FieldRef<"Invoice", 'String'>
     readonly selectedCurrency: FieldRef<"Invoice", 'Json'>
     readonly notes: FieldRef<"Invoice", 'String'>
+    readonly hasPaid: FieldRef<"Invoice", 'Boolean'>
   }
     
 
@@ -5863,7 +5876,8 @@ export namespace Prisma {
     templateColour: 'templateColour',
     userEmail: 'userEmail',
     selectedCurrency: 'selectedCurrency',
-    notes: 'notes'
+    notes: 'notes',
+    hasPaid: 'hasPaid'
   };
 
   export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
@@ -6028,6 +6042,13 @@ export namespace Prisma {
    * Reference to a field of type 'Decimal[]'
    */
   export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -6234,6 +6255,7 @@ export namespace Prisma {
     userEmail?: StringFilter<"Invoice"> | string
     selectedCurrency?: JsonFilter<"Invoice">
     notes?: StringFilter<"Invoice"> | string
+    hasPaid?: BoolFilter<"Invoice"> | boolean
   }
 
   export type InvoiceOrderByWithRelationInput = {
@@ -6267,6 +6289,7 @@ export namespace Prisma {
     userEmail?: SortOrder
     selectedCurrency?: SortOrder
     notes?: SortOrder
+    hasPaid?: SortOrder
   }
 
   export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
@@ -6303,6 +6326,7 @@ export namespace Prisma {
     userEmail?: StringFilter<"Invoice"> | string
     selectedCurrency?: JsonFilter<"Invoice">
     notes?: StringFilter<"Invoice"> | string
+    hasPaid?: BoolFilter<"Invoice"> | boolean
   }, "id" | "invoiceId">
 
   export type InvoiceOrderByWithAggregationInput = {
@@ -6336,6 +6360,7 @@ export namespace Prisma {
     userEmail?: SortOrder
     selectedCurrency?: SortOrder
     notes?: SortOrder
+    hasPaid?: SortOrder
     _count?: InvoiceCountOrderByAggregateInput
     _avg?: InvoiceAvgOrderByAggregateInput
     _max?: InvoiceMaxOrderByAggregateInput
@@ -6377,6 +6402,7 @@ export namespace Prisma {
     userEmail?: StringWithAggregatesFilter<"Invoice"> | string
     selectedCurrency?: JsonWithAggregatesFilter<"Invoice">
     notes?: StringWithAggregatesFilter<"Invoice"> | string
+    hasPaid?: BoolWithAggregatesFilter<"Invoice"> | boolean
   }
 
   export type ImageUploadWhereInput = {
@@ -6638,6 +6664,7 @@ export namespace Prisma {
     userEmail: string
     selectedCurrency: JsonNullValueInput | InputJsonValue
     notes: string
+    hasPaid?: boolean
   }
 
   export type InvoiceUncheckedCreateInput = {
@@ -6671,6 +6698,7 @@ export namespace Prisma {
     userEmail: string
     selectedCurrency: JsonNullValueInput | InputJsonValue
     notes: string
+    hasPaid?: boolean
   }
 
   export type InvoiceUpdateInput = {
@@ -6704,6 +6732,7 @@ export namespace Prisma {
     userEmail?: StringFieldUpdateOperationsInput | string
     selectedCurrency?: JsonNullValueInput | InputJsonValue
     notes?: StringFieldUpdateOperationsInput | string
+    hasPaid?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type InvoiceUncheckedUpdateInput = {
@@ -6737,6 +6766,7 @@ export namespace Prisma {
     userEmail?: StringFieldUpdateOperationsInput | string
     selectedCurrency?: JsonNullValueInput | InputJsonValue
     notes?: StringFieldUpdateOperationsInput | string
+    hasPaid?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type InvoiceCreateManyInput = {
@@ -6770,6 +6800,7 @@ export namespace Prisma {
     userEmail: string
     selectedCurrency: JsonNullValueInput | InputJsonValue
     notes: string
+    hasPaid?: boolean
   }
 
   export type InvoiceUpdateManyMutationInput = {
@@ -6803,6 +6834,7 @@ export namespace Prisma {
     userEmail?: StringFieldUpdateOperationsInput | string
     selectedCurrency?: JsonNullValueInput | InputJsonValue
     notes?: StringFieldUpdateOperationsInput | string
+    hasPaid?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type InvoiceUncheckedUpdateManyInput = {
@@ -6836,6 +6868,7 @@ export namespace Prisma {
     userEmail?: StringFieldUpdateOperationsInput | string
     selectedCurrency?: JsonNullValueInput | InputJsonValue
     notes?: StringFieldUpdateOperationsInput | string
+    hasPaid?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type ImageUploadCreateInput = {
@@ -7225,6 +7258,11 @@ export namespace Prisma {
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type InvoiceCountOrderByAggregateInput = {
     id?: SortOrder
     createdAt?: SortOrder
@@ -7256,6 +7294,7 @@ export namespace Prisma {
     userEmail?: SortOrder
     selectedCurrency?: SortOrder
     notes?: SortOrder
+    hasPaid?: SortOrder
   }
 
   export type InvoiceAvgOrderByAggregateInput = {
@@ -7292,6 +7331,7 @@ export namespace Prisma {
     templateColour?: SortOrder
     userEmail?: SortOrder
     notes?: SortOrder
+    hasPaid?: SortOrder
   }
 
   export type InvoiceMinOrderByAggregateInput = {
@@ -7321,6 +7361,7 @@ export namespace Prisma {
     templateColour?: SortOrder
     userEmail?: SortOrder
     notes?: SortOrder
+    hasPaid?: SortOrder
   }
 
   export type InvoiceSumOrderByAggregateInput = {
@@ -7370,6 +7411,14 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type ImageUploadCountOrderByAggregateInput = {
@@ -7492,6 +7541,10 @@ export namespace Prisma {
     decrement?: Decimal | DecimalJsLike | number | string
     multiply?: Decimal | DecimalJsLike | number | string
     divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -7699,6 +7752,11 @@ export namespace Prisma {
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
   }
+
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
   export type NestedJsonFilter<$PrismaModel = never> =
     | PatchUndefined<
         Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -7737,6 +7795,14 @@ export namespace Prisma {
     _sum?: NestedDecimalFilter<$PrismaModel>
     _min?: NestedDecimalFilter<$PrismaModel>
     _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type SubscriptionCreateWithoutUserInput = {

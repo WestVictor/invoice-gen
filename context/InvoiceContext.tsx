@@ -21,6 +21,7 @@ export const InvoiceProvider = ({ children }: any) => {
     
     // UX State Management
     const [ lineItemIndex, setLineItemIndex ] = useState(1)
+    const [ hasPaid, setHasPaid ] = useState(false)
     const [ hasSavedDocument, setHasSavedDocument ] = useState(false)
     const [ isDeleteModalOpen, setIsDeleteModalOpen ] = useState(false);
 
@@ -60,7 +61,7 @@ export const InvoiceProvider = ({ children }: any) => {
                             balance,
                             signatureUrl,
                             templateColour,
-                            notes } = data;
+                            notes, hasPaid } = data;
                     setSelectedCurrency(selectedCurrency)
                     setInvoiceData({ invoiceId, invoiceTitle, fromName, fromEmail, fromAddress, fromPhone, fromBusiness, billToName, billToEmail, billToAddress, billToPhone, billToMobile, billToFax, invoiceNumber, date, terms, lineItems, subtotal, tax, total, balance, signatureUrl, notes})
                     setLineItems(lineItems)
@@ -69,6 +70,7 @@ export const InvoiceProvider = ({ children }: any) => {
                     setDiscountData(discountData)
                     setCalculateTotal({ subtotal, tax, total })
                     setTemplateColour(templateColour)
+                    setHasPaid(hasPaid)
                 }
             })()
         }
@@ -141,7 +143,8 @@ export const InvoiceProvider = ({ children }: any) => {
                                             hasSavedDocument,
                                             isDeleteModalOpen, setIsDeleteModalOpen,
                                             openDeleteModal,
-                                            closeDeleteModal
+                                            closeDeleteModal,
+                                            hasPaid
                                         }}>
             { children }
         </InvoiceContext.Provider>

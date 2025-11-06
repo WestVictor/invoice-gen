@@ -175,7 +175,8 @@ exports.Prisma.InvoiceScalarFieldEnum = {
   templateColour: 'templateColour',
   userEmail: 'userEmail',
   selectedCurrency: 'selectedCurrency',
-  notes: 'notes'
+  notes: 'notes',
+  hasPaid: 'hasPaid'
 };
 
 exports.Prisma.ImageUploadScalarFieldEnum = {

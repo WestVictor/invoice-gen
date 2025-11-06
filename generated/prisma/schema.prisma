@@ -65,6 +65,7 @@ model Invoice {
   userEmail        String
   selectedCurrency Json
   notes            String
+  hasPaid          Boolean  @default(false)
 }
 
 model ImageUpload {

@@ -11,6 +11,7 @@ interface EmailTemplateProps {
   dueDate?: string;
   currencySymbol: string;
   totalAmount: string | number;
+  paymentLink?: string
 }
 
 interface WelcomeEmailProps {
@@ -25,7 +26,7 @@ export const InvoiceEmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
   companyPhone,
   invoiceNumber,
   invoiceDate,
-//   dueDate,
+  paymentLink,
   currencySymbol,
   totalAmount,
 }) => (
@@ -71,6 +72,37 @@ export const InvoiceEmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
           {totalAmount}
           <br />
           {/* <strong>Due Date:</strong> {dueDate} */}
+        </p>
+      </div>
+
+      <div style={{ textAlign: "center", margin: "30px 0" }}>
+        <a
+          href={paymentLink}
+          style={{
+            display: "inline-block",
+            backgroundColor: "#0070f3",
+            color: "#ffffff",
+            textDecoration: "none",
+            padding: "12px 28px",
+            borderRadius: "6px",
+            fontWeight: "bold",
+            fontSize: "15px",
+            letterSpacing: "0.3px",
+            transition: "background-color 0.2s ease-in-out",
+          }}
+        >
+          Pay Invoice
+        </a>
+        <p
+          style={{
+            fontSize: "12px",
+            color: "#777",
+            marginTop: "10px",
+            lineHeight: "1.4",
+          }}
+        >
+          Secure payment powered by our verified gateway. <br />
+          Your card details are fully encrypted and never stored.
         </p>
       </div>
 

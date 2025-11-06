@@ -48,16 +48,22 @@ export default function CreateInvoice(){
             templateColour, 
             setTemplateColour,
             handleSaveChangesToDB,
-            hasSavedDocument } = UseInvoiceContext()
+            hasSavedDocument, hasPaid } = UseInvoiceContext()
 
     // UX state management
     const [ inputIsInvalid, setInputIsInvalid ] = useState({ fromEmail: false, fromPhone: false, fromBusiness: false, billToEmail: false, billToPhone: false, billToMobile: false, billToFax: false, invoiceNumber: false})
     const [ showSignaturePad, setShowSignaturePad ] = useState(false)
     const [ showCurrencyList, setShowCurrencyList ] = useState(false)
-    
+
     useEffect(() => {
         setInvoiceData((prev: any) => ({...prev, invoiceId: id}))
     }, [])
+
+    useEffect(() => {
+        if (hasPaid){
+            router.push(`${invoicePageRoute}/${invoiceData?.invoiceId}/preview`)
+        }
+    }, [hasPaid])
 
     useEffect(() => {
         if (invoiceData?.fromEmail !== "" && !EMAIL_REGEX.test(invoiceData?.fromEmail)){

@@ -7,7 +7,7 @@ import { PlanStatus } from "@/generated/prisma"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-export const sendInvoiceEmail = async (email: string, invoiceData: InvoiceData, selectedCurrency: any, filename: string, buffer: any) => {
+export const sendInvoiceEmail = async (email: string, invoiceData: InvoiceData, selectedCurrency: any, filename: string, buffer: any, paymentLink: string) => {
     try {
         const { data, error } = await resend.emails.send({
             to: email,
@@ -21,7 +21,8 @@ export const sendInvoiceEmail = async (email: string, invoiceData: InvoiceData, 
                 invoiceNumber: invoiceData?.invoiceNumber,
                 invoiceDate: formatDateDayMonth(invoiceData?.date),
                 currencySymbol: selectedCurrency?.symbol,
-                totalAmount: invoiceData?.balance
+                totalAmount: invoiceData?.balance,
+                paymentLink
             }),
             attachments: [{
                 filename,

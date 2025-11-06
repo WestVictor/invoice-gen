@@ -2,7 +2,7 @@
 import Header from "@/components/header";
 import { formatCurrency, formatDateDayMonth, generatePDF } from "@/utils/helpers";
 import { DiscountData, InvoiceData, LineItemType, TaxData, UploadedImage } from "@/utils/interfaces/interfaces";
-import { invoicePageRoute, premiumPageRoute } from "@/utils/routeMap";
+import { baseUrl, invoicePageRoute, premiumPageRoute } from "@/utils/routeMap";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react";
@@ -18,8 +18,10 @@ import ConfirmDelete from "@/components/confirm-delete";
 import { UseInvoiceContext } from "@/context/InvoiceContext";
 import { FaStar } from "react-icons/fa";
 import { GetUserContext } from "@/context/UserContext";
+import { FaChevronDown } from "react-icons/fa6";
+import PayInvoiceGateway from "@/components/pay-invoice-gateway";
 
-export default function PreviewInvoice(){
+export default function PreviewInvoice({ forPayment }: { forPayment?:boolean }){
     const params = useParams()
     const id = params?.id;
     const router = useRouter();
@@ -41,6 +43,7 @@ export default function PreviewInvoice(){
     const [ templateColour, setTemplateColour ] = useState("")
     const [ uploadedImage, setUploadedImage ] = useState<UploadedImage | null>(null);
     const [ emailToSend, setEmailToSend ] = useState("")
+    const [ hasPaid, setHasPaid ] = useState(false)
 
     // UX State Management
     const [ sendToEmailIsActive, setSendToEmailIsActive ] = useState(false)
@@ -48,6 +51,10 @@ export default function PreviewInvoice(){
     const [ error, setError ] = useState("")     
     const [ success, setSuccess ] = useState("")
     const [ emailSendIsLoading, setEmailSendIsLoading ] = useState(false) 
+    const [ paymentModalIsOpen, setPaymentModalIsOpen ] = useState(false)
+
+    const openPaymentModal = () => setPaymentModalIsOpen(true)
+    const closePaymentModal = () => setPaymentModalIsOpen(false)
 
     useEffect(() => {
         (async () => {
@@ -84,13 +91,14 @@ export default function PreviewInvoice(){
                     total,
                     balance,
                     signatureUrl,
-                    templateColour, notes } = data;
+                    templateColour, notes, hasPaid } = data;
             setSelectedCurrency(selectedCurrency)
             setInvoiceData({ invoiceId, invoiceTitle, fromName, fromEmail, fromAddress, fromPhone, fromBusiness, billToName, billToEmail, billToAddress, billToPhone, billToMobile, billToFax, invoiceNumber, date, terms, lineItems, subtotal, tax, total, balance, signatureUrl, notes})
             setLineItems(lineItems)
             setTaxData(taxData)
             setDiscountData(discountData)
             setTemplateColour(templateColour)
+            setHasPaid(hasPaid)
         })()
     }, [])
 
@@ -123,6 +131,8 @@ export default function PreviewInvoice(){
             setError("Please give a correct email")
             setTimeout(() => setError(""), 2000)
         } else {
+            const paymentLink = `${baseUrl}/invoices/${invoiceData?.invoiceId}/make-payment`
+
             if (isSubscribed){
                 setEmailSendIsLoading(true)
                 setSuccess("")
@@ -132,7 +142,7 @@ export default function PreviewInvoice(){
                     const data = await generatePDF(invoiceData, lineItems, selectedCurrency, discountData, taxData, uploadedImage, templateColour, true)
                     if (data?.filename && data?.base64){
                         try {
-                            await sendInvoiceEmail(emailToSend, invoiceData, selectedCurrency, data?.filename, data?.base64)
+                            await sendInvoiceEmail(emailToSend, invoiceData, selectedCurrency, data?.filename, data?.base64, paymentLink)
                             setSuccess("Email sent to " + emailToSend)
                             setTimeout(() => setSuccess(""), 2000)
                         } catch (error) {
@@ -151,20 +161,58 @@ export default function PreviewInvoice(){
         }
     }
 
+    const handlePayment = async () => {
+        openPaymentModal()
+    }
+
     return(
         <>
-            <Header />
-            <div className={`mt-20 bg-stone-100 text-black ${sendToEmailIsActive && "flex"}`}>
+            {!forPayment && <Header />}
+            <div className={`${!forPayment && "mt-20"} bg-stone-100 text-black ${sendToEmailIsActive && "flex"}`}>
                 <div className={`${sendToEmailIsActive && "w-3/4"}`}>
-                    <div className="flex gap-1 justify-center">
-                        <div className="flex justify-between w-[210mm] pt-5">
-                            <Link href={`${invoicePageRoute}/${invoiceData?.invoiceId}/edit`}><Button bgColour="#e7e5e4" title="Edit" className="border border-stone-300" /></Link>
+                    {!forPayment && <div className="flex gap-1 justify-center">
+                        <div className="flex items-center justify-between w-[210mm] pt-5">
+                            {!hasPaid && <Link href={`${invoicePageRoute}/${invoiceData?.invoiceId}/edit`}><Button bgColour="#e7e5e4" title="Edit" className="border border-stone-300" /></Link>}
+                            {hasPaid && (
+                                <p className="text-green-700 text-sm">
+                                    This invoice has been marked as <span className="font-semibold">PAID</span>.
+                                </p>
+                            )}
                             <div className="flex items-center gap-5">
                                 <div onClick={() => handleSaveAsPDF(invoiceData, lineItems, selectedCurrency, discountData, taxData, uploadedImage, templateColour)}><Button bgColour="#e7e5e4" title="PDF" className="border border-stone-300" /></div>
-                                <div onClick={() => setSendToEmailIsActive(true)}><Button bgColour="#000" textColour="#e7e5e4" title="Email Invoice" className="border border-stone-300" /></div>
+                                {!hasPaid && <div onClick={() => setSendToEmailIsActive(true)}><Button bgColour="#000" textColour="#e7e5e4" title="Email Invoice" className="border border-stone-300" /></div>}
                             </div>
                         </div>
-                    </div>
+                    </div>}
+                    {forPayment && (
+                        <div className="mb-20 flex flex-col h-screen items-center justify-center gap-6 text-black text-center bg-white/5 backdrop-blur-sm py-10 shadow-md border border-white/10">
+                            {/* Brand Section */}
+                            <div className="flex flex-col items-center">
+                                <p className="mt-2 text-2xl tracking-widest uppercase">
+                                    WELCOME TO <span className="font-bold">InvoiceGen</span>
+                                </p>
+                                <p className="text-[0.7rem]">Generate, customize, and send invoices in minutes</p>
+                            </div>
+
+                            {/* Payment Title */}
+                            <h2 className="text-lg font-extrabold">
+                                Invoice Payment for <span className="text-indigo-500">{invoiceData?.invoiceNumber} <span className="text-black">from</span> {invoiceData?.fromBusiness || invoiceData?.fromName || invoiceData?.fromEmail}</span>
+                            </h2>
+                            <h3>Amount to be paid: {formatCurrency(invoiceData?.balance)}</h3>
+
+                            {/* Payment Button */}
+                            <button
+                            onClick={handlePayment}
+                            className="px-8 py-3 bg-linear-to-r from-indigo-500 to-blue-600 text-white font-semibold rounded-full shadow-lg hover:scale-105 hover:shadow-xl transition-transform duration-200 cursor-pointer"
+                            >
+                                Pay Now
+                            </button>
+
+                            <h2 className="text-sm font-extrabold flex items-center gap-3">Scroll down to preview invoice <FaChevronDown /></h2>
+                        </div>
+                    )}
+
+                    {forPayment && <div className="flex justify-center text-2xl font-bold">{invoiceData?.invoiceNumber} from {invoiceData?.fromBusiness || invoiceData?.fromName || invoiceData?.fromEmail}</div>}
                     <div className="md:px-15 py-3 flex justify-center gap-10 relative">
                         <div className="w-[210mm]" ref={invoiceRef}> 
                             <div style={{ background: templateColour == "white" ? "#fff" : (templateColour == "black" ? "#000" : templateColour)}} className="h-2"></div>
@@ -270,7 +318,7 @@ export default function PreviewInvoice(){
                             </div>
                         </div>
                     </div>
-                    <div className="relative flex justify-center gap-5 pb-20">
+                    {!forPayment && <div className="relative flex justify-center gap-5 pb-20">
                         <div className="w-[210mm] flex justify-between">
                             <div onClick={() => router.push(invoicePageRoute)}><Button bgColour="#e7e5e4" title="Close Invoice" className="border border-stone-300" /></div>
                             <div onClick={openDeleteModal}><Button bgColour="#991B1B" textColour="#fff" title="Delete Invoice" className="" /></div>
@@ -278,9 +326,9 @@ export default function PreviewInvoice(){
                         <Modal isOpen={isDeleteModalOpen} onClose={closeDeleteModal}>
                             <ConfirmDelete onClose={closeDeleteModal} invoiceId={invoiceData?.invoiceId} />
                         </Modal>
-                    </div>
+                    </div>}
                 </div>
-                {sendToEmailIsActive && <div className="w-1/4 mt-20 mr-10 space-y-5">
+                {!forPayment && sendToEmailIsActive && <div className="w-1/4 mt-20 mr-10 space-y-5">
                     <div>
                         <h2 className="uppercase font-semibold">SEND INVOICE VIA EMAIL</h2>
                         <hr className="text-stone-300" />                        
@@ -297,6 +345,9 @@ export default function PreviewInvoice(){
                     </div>
                     <div onClick={handleSendEmail}><Button isLoading={emailSendIsLoading} bgColour="#000" textColour="#e7e5e4" title={<p className="w-full flex justify-center items-center font-bold gap-1">Send <FaStar className="text-[#D3AF37] text-lg" /></p>} className="border border-stone-300 " /></div>
                 </div>}
+                { forPayment && <Modal isOpen={paymentModalIsOpen} onClose={closePaymentModal}>
+                    <PayInvoiceGateway onClose={closePaymentModal} invoiceData={invoiceData} />    
+                </Modal>}
             </div>
         </>
     )

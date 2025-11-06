@@ -12,6 +12,7 @@ import Link from "next/link";
 import { invoicePageRoute } from "@/utils/routeMap";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import InvoiceOptions from "@/components/invoice-options";
+import { Invoice } from "@/generated/prisma";
 
 export default function InvoicePage(){
     const router = useRouter();
@@ -20,7 +21,7 @@ export default function InvoicePage(){
         router.replace(`/invoices/${id}/edit`)
     }
 
-    const [ invoices, setInvoices ] = useState<any[]>([]) 
+    const [ invoices, setInvoices ] = useState<Invoice[]>([]) 
     const [ invoicesToShow, setInvoicesToShow ] = useState(invoices)
     const [ showInvoiceOptions, setShowInvoiceOptions ] = useState<string>()
 
@@ -65,6 +66,7 @@ export default function InvoicePage(){
                                 <p className="flex-4">Client</p>
                                 <p className="flex-1">Date</p>
                                 <p className="flex-1">Balance Due</p>
+                                <p className="flex-1">Paid</p>
                             </div>
                             {invoicesToShow?.map(item => (
                                 <div key={item.invoiceId} className="relative">
@@ -72,10 +74,11 @@ export default function InvoicePage(){
                                         <p className="flex-1">{item.invoiceNumber}</p>
                                         <p className="flex-4">{item.billToName}</p>
                                         <p className="flex-1">{formatDateDayMonth(item.date)}</p>
-                                        <p className="flex-1">{formatCurrency(item.balance)}</p>
+                                        <p className="flex-1">{formatCurrency(Number(item.balance))}</p>
+                                        <p className="flex-1">{item.hasPaid ? "Paid" : "Not Paid"}</p>
                                     </Link>
                                     <div onClick={() => setShowInvoiceOptions(prev => prev === item.invoiceId ? "" : item.invoiceId)} className="absolute top-1/2 -translate-y-1/2 -right-3 cursor-pointer"><BsThreeDotsVertical /></div>
-                                    {showInvoiceOptions === item.invoiceId && <div className="absolute top-10 -right-10 z-10"><InvoiceOptions invoiceData={item} /></div>}
+                                    {showInvoiceOptions === item.invoiceId && <div className="absolute top-10 -right-10 z-10"><InvoiceOptions invoiceData={item} hasPaid={item.hasPaid} /></div>}
                                 </div>
                             ))}
                         </div>

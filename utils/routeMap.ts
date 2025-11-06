@@ -3,3 +3,5 @@ export const loginPageRoute = "/auth/login"
 export const homePageRoute = "/home"
 export const invoicePageRoute = "/invoices"
 export const premiumPageRoute = "/go-premium"
+
+export const baseUrl = "http://localhost:3000"
