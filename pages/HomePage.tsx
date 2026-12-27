@@ -1,18 +1,15 @@
+"use client"
 import Button from "@/components/button";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import HeaderContent from "@/components/header-content";
 import { invoicePageRoute, loginPageRoute, registerPageRoute } from "@/utils/routeMap";
-import { getServerSession } from "next-auth";
-import Image from "next/image";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { FaFileInvoice, FaLongArrowAltRight } from "react-icons/fa";
-import { FaArrowTrendUp } from "react-icons/fa6";
-import { MdCallToAction } from "react-icons/md";
 
-export default async function HomePage(){
-    const session = await getServerSession()
-    
+export default function HomePage(){
+    const { data: session } = useSession()
+
     return (
         <div>
             <Header isHome />

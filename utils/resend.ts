@@ -15,7 +15,7 @@ export const sendInvoiceEmail = async (email: string, invoiceData: InvoiceData, 
             subject: "Notice of Invoice",
             react: await InvoiceEmailTemplate({ 
                 billToName: invoiceData?.billToName,
-                companyName: invoiceData?.fromBusiness || invoiceData?.fromName,
+                companyName: invoiceData?.fromName,
                 companyEmail: invoiceData?.fromEmail,
                 companyPhone: invoiceData?.fromPhone,
                 invoiceNumber: invoiceData?.invoiceNumber,

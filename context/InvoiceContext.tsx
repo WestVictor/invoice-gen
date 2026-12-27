@@ -151,4 +151,8 @@ export const InvoiceProvider = ({ children }: any) => {
     )
 }
 
-export const UseInvoiceContext = () => useContext(InvoiceContext)
+export const UseInvoiceContext = () => {
+    const ctx = useContext(InvoiceContext)
+    if (!ctx) throw new Error("UseInvoiceContext must be used within an InvoiceProvider")
+    return ctx
+}

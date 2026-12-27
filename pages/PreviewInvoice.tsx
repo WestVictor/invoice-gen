@@ -172,7 +172,11 @@ export default function PreviewInvoice({ forPayment }: { forPayment?:boolean }){
                 <div className={`${sendToEmailIsActive && "w-3/4"}`}>
                     {!forPayment && <div className="flex gap-1 justify-center">
                         <div className="flex items-center justify-between w-[210mm] pt-5">
-                            {!hasPaid && <Link href={`${invoicePageRoute}/${invoiceData?.invoiceId}/edit`}><Button bgColour="#e7e5e4" title="Edit" className="border border-stone-300" /></Link>}
+                            {!hasPaid && invoiceData?.invoiceId && (
+                                <Link href={`${invoicePageRoute}/${invoiceData?.invoiceId}/edit`}>
+                                    <Button bgColour="#e7e5e4" title="Edit" className="border border-stone-300" />
+                                </Link>
+                            )}
                             {hasPaid && (
                                 <p className="text-green-700 text-sm">
                                     This invoice has been marked as <span className="font-semibold">PAID</span>.
@@ -196,7 +200,7 @@ export default function PreviewInvoice({ forPayment }: { forPayment?:boolean }){
 
                             {/* Payment Title */}
                             <h2 className="text-lg font-extrabold">
-                                Invoice Payment for <span className="text-indigo-500">{invoiceData?.invoiceNumber} <span className="text-black">from</span> {invoiceData?.fromBusiness || invoiceData?.fromName || invoiceData?.fromEmail}</span>
+                                Invoice Payment for <span className="text-indigo-500">{invoiceData?.invoiceNumber} <span className="text-black">from</span> {invoiceData?.fromName || invoiceData?.fromEmail}</span>
                             </h2>
                             <h3>Amount to be paid: {formatCurrency(invoiceData?.balance)}</h3>
 
